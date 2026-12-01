@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# 误拼域名（ywssoucing.com）已在 .htaccess / _redirects 中做 301 跳转到主域，
+# 不需要在 robots 中单独屏蔽。
+
+Sitemap: https://www.ywssourcing.com/sitemap.xml

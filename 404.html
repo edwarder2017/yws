@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — YWS Sourcing</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<style>
+:root{--paper:#F3F1EA;--ink:#101A16;--green:#14413A;--rust:#B4501F;--line:rgba(16,26,22,.18);}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font-family:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;line-height:1.6;}
+.wrap{max-width:760px;margin:0 auto;padding:64px 24px 96px;}
+.brand{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.18em;
+ text-transform:uppercase;color:var(--green);margin-bottom:48px;}
+.brand b{color:var(--rust);}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 18px;}
+p{max-width:52ch;color:rgba(16,26,22,.75);}
+.links{margin-top:38px;padding-top:26px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:10px 22px;}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid rgba(20,65,58,.35);padding-bottom:2px;}
+a:hover{color:var(--rust);border-color:var(--rust);}
+.cta{display:inline-block;margin-top:32px;background:var(--rust);color:#fff;border:0;
+ padding:13px 22px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><b>YWS</b> SOURCING · SUZHOU, CHINA</div>
+  <h1>That page isn’t here.</h1>
+  <p>The link may be out of date, or the product page it pointed to was retired. Nothing is lost — tell us what you were looking for and we will point you at the right factory.</p>
+  <a class="cta" href="/contact/">Request a quote</a>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/services/">Services</a>
+    <a href="/process/">Process</a>
+    <a href="/first-time-importers/">First-time importers</a>
+    <a href="/tiktok-sellers/">TikTok Shop</a>
+    <a href="/amazon-sellers/">Amazon &amp; e-commerce</a>
+    <a href="/wholesalers/">Wholesalers</a>
+    <a href="/chain-stores/">Retail chains</a>
+    <a href="/about/">About</a>
+    <a href="/faq/">FAQ</a>
+    <a href="/sitemap/">Site map</a>
+    <a href="/contact/">Contact</a>
+  </div>
+  <div class="links">
+    <a href="/de/">Deutsch</a>
+    <a href="/fr/">Français</a>
+    <a href="/es/">Español</a>
+    <a href="/pt/">Português</a>
+    <a href="/ru/">Русский</a>
+    <a href="/ar/">العربية</a>
+  </div>
+</div>
+<script>
+(function(){
+  if (!/\.github\.io$/i.test(location.hostname)) { return; }
+  var seg = location.pathname.split('/').filter(Boolean)[0];
+  if (!seg) { return; }
+  var prefix = '/' + seg;
+  var links = document.querySelectorAll('a[href^="/"]');
+  for (var i = 0; i < links.length; i++) {
+    var href = links[i].getAttribute('href');
+    if (href.indexOf(prefix + '/') !== 0) {
+      links[i].setAttribute('href', prefix + href);
+    }
+  }
+})();
+</script>
+</body>
+</html>

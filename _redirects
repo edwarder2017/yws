@@ -1,0 +1,34 @@
+# Netlify / Cloudflare Pages 用（放在发布目录根下，文件名就叫 _redirects）
+# 若用 Apache，请看 .htaccess；GitHub Pages 会自动忽略此文件并自行处理目录斜杠
+
+# 误拼域名 301 到主域
+https://ywssoucing.com/*      https://www.ywssourcing.com/:splat  301!
+https://www.ywssoucing.com/*  https://www.ywssourcing.com/:splat  301!
+http://ywssoucing.com/*       https://www.ywssourcing.com/:splat  301!
+http://www.ywssoucing.com/*   https://www.ywssourcing.com/:splat  301!
+
+# 裸域与 HTTP 统一到 https://www
+https://ywssourcing.com/*     https://www.ywssourcing.com/:splat  301!
+http://ywssourcing.com/*      https://www.ywssourcing.com/:splat  301!
+http://www.ywssourcing.com/*  https://www.ywssourcing.com/:splat  301!
+
+# 语言目录补斜杠
+/de      /de/      301
+/fr      /fr/      301
+/es      /es/      301
+/pt      /pt/      301
+/ru      /ru/      301
+/ar      /ar/      301
+
+# 英文子页面补斜杠
+/services              /services/              301
+/first-time-importers  /first-time-importers/  301
+/tiktok-sellers        /tiktok-sellers/        301
+/amazon-sellers        /amazon-sellers/        301
+/wholesalers           /wholesalers/           301
+/chain-stores          /chain-stores/          301
+/process               /process/               301
+/about                 /about/                 301
+/faq                   /faq/                   301
+/contact               /contact/               301
+/sitemap               /sitemap/               301
