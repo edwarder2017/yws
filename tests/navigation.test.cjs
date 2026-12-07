@@ -4,12 +4,14 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
+const cname = fs.readFileSync(path.join(root, 'CNAME'), 'utf8').trim();
+const siteOrigin = `https://${cname}`;
 const languages = ['en', 'de', 'fr', 'es', 'pt', 'ru', 'ar'];
 const pages = ['', 'services', 'first-time-importers', 'tiktok-sellers',
   'amazon-sellers', 'wholesalers', 'chain-stores', 'process', 'about',
   'faq', 'contact', 'sitemap'];
 const origins = [
-  { base: 'https://www.ywssourcing.com/', prefix: '/' },
+  { base: `${siteOrigin}/`, prefix: '/' },
   { base: 'https://edwarder2017.github.io/yws/', prefix: '/yws/' },
 ];
 
@@ -142,8 +144,24 @@ for (const language of languages) {
     if (language !== 'en') {
       assert.ok(!html.includes('Sourcing and logistics for small-batch importers.'), `${relative}: untranslated foot-brand`);
     }
+
+    // Verify canonical, og:url, hreflang match CNAME origin and no broken 404 third-party assets remain
+    const expectedCanonical = `${siteOrigin}/${urlRel}`;
+    assert.ok(html.includes(`rel="canonical" id="canonicalLink" href="${expectedCanonical}"`), `${relative}: canonical mismatch`);
+    assert.ok(html.includes(`property="og:url" id="ogUrl" content="${expectedCanonical}"`), `${relative}: og:url mismatch`);
+    assert.ok(!html.includes('https://www.ywssourcing.com'), `${relative}: stale www canonical/hreflang URL`);
+    assert.ok(!html.includes('aka.doubaocdn.com'), `${relative}: broken doubaocdn og:image`);
+    assert.ok(!html.includes('miaoda.feishu.cn'), `${relative}: broken feishu font URL`);
   }
 }
+
+// Verify sitemap.xml and robots.txt match CNAME origin
+const sitemapXml = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+assert.ok(!sitemapXml.includes('https://www.ywssourcing.com'), 'sitemap.xml: stale www URLs');
+assert.equal((sitemapXml.match(new RegExp(`<loc>${siteOrigin.replace('.', '\\.')}/`, 'g')) || []).length, 84, 'sitemap.xml: expected 84 apex locs');
+
+const robotsTxt = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
+assert.ok(robotsTxt.includes(`Sitemap: ${siteOrigin}/sitemap.xml`), 'robots.txt: Sitemap URL must match CNAME');
 
 // Verify 404.html links
 const html404 = fs.readFileSync(path.join(root, '404.html'), 'utf8');
@@ -155,4 +173,4 @@ for (const href of links404) {
   assert.ok(fs.statSync(dest).isFile(), `404.html: broken target ${href}`);
 }
 
-console.log(`Passed: ${languages.length * pages.length} pages, ${checked} local links (custom domain + GitHub Pages subpath), anchors, sitemap, 404, and calculator init.`);
+console.log(`Passed: ${languages.length * pages.length} pages, ${checked} local links (${siteOrigin} + GitHub Pages subpath), SEO canonical/sitemap/robots, anchors, 404, and calculator.`);
